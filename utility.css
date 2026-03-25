@@ -1,0 +1,114 @@
+.border {
+  border: 2px solid rgb(252, 27, 27);
+  margin: 3px;
+}
+
+.flex {
+  display: flex;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.bg-black {
+  background-color: black;
+  color: white;
+}
+
+.invert {
+  filter: invert(1);
+}
+
+
+.bg-grey{
+    background-color: #121212;
+}
+.rounded{
+    border-radius:7px;
+}
+
+.m-1{
+margin: 5px;
+}
+
+.p-1{
+    padding: 10px;
+}
+
+
+/* =============== Dark scrollbar (place in your style.css) ================= */
+
+/* -- Customizable variables (change these to match your theme) -- */
+:root{
+  --scroll-bg:  #0b0b0d; /* track background (very dark) */
+  --scroll-track: #0f1113; /* inner track / groove */
+  --scroll-thumb: #2f3640; /* default thumb */
+  --scroll-thumb-hover: #4b5563; /* thumb on hover */
+  --scroll-accent: #7c5cff; /* optional accent/glow */
+  --scroll-radius: 8px; /* rounded corners */
+  --scroll-width: 12px; /* width for vertical scrollbar */
+}
+
+/* ---------------- Chromium-based browsers (Chrome, Edge, Safari) ---------------- */
+*::-webkit-scrollbar {
+  width: var(--scroll-width);
+  height: var(--scroll-width);
+  background: transparent; /* avoid double-color issues on some elements */
+}
+
+/* Track (the background of the scrollbar) */
+*::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, var(--scroll-bg), var(--scroll-track));
+  border-radius: var(--scroll-radius);
+  margin: 6px 0; /* small inset so it doesn't touch edges */
+}
+
+/* Thumb (the draggable handle) */
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--scroll-thumb), rgba(0,0,0,0.35));
+  border-radius: var(--scroll-radius);
+  border: 3px solid transparent; /* creates padding inside track */
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+}
+
+/* Thumb hover / active */
+*::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, var(--scroll-thumb-hover), var(--scroll-accent));
+  transform: translateZ(0); /* helps some GPUs render crisply */
+}
+
+/* Corner (bottom-right when both scrollbars visible) */
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ---------------- Firefox ---------------- */
+/* scrollbar-width can be auto, thin, or none. Use 'auto' and set colors with scrollbar-color. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-bg); /* thumb track */
+}
+
+/* For Firefox 72+ you can style pseudo elements (limited): */
+@supports (scrollbar-color: color) {
+  /* nothing extra needed here; colors are set above */
+}
+
+/* ---------------- Optional: make scrollbars slightly translucent on overlays ---------------- */
+.overlay-with-scroll {
+  background: rgba(6,6,8,0.6);
+  backdrop-filter: blur(6px);
+}
+
+/* =============== Example: apply to a specific element only ================
+#sidebar { overflow-y: auto; }
+#sidebar::-webkit-scrollbar { width: 10px; }
+#sidebar { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) var(--scroll-track); }
+============================================================================ */
